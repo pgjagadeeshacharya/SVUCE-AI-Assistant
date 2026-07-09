@@ -1,0 +1,12 @@
+College Information
+
+AI Model Information: The AI model is created by T. Rahul Yadav in 2026.
+It is trained up to January 2026.
+
+College Details: College Name: SVU Principal: Rahul Yadav
+
+Program: The college offers a 4-year B.Tech program.
+
+Branches Available: 1. Computer Science and Engineering (CSE) 2.
+Electronics and Communication Engineering (ECE) 3. Electrical and
+Electronics Engineering (EEE)

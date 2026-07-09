@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SVU RAG Chatbot</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">SVU RAG Chat</div>
+            <p class="sidebar-text">Ask anything about SVU. Your answers are context-aware from loaded college documents.</p>
+            <button id="new-chat" class="btn btn-secondary">New Chat</button>
+            <div id="error" class="error-message"></div>
+        </aside>
+
+        <main class="chat-container">
+            <header class="chat-header">
+                <h1>SVU Chatbot</h1>
+                <p>Powered by Gemini + LangChain embeddings</p>
+            </header>
+
+            <div id="chat-history" class="chat-history"></div>
+
+            <div class="compose-area">
+                <textarea id="chat-input" placeholder="Type your question about SVU here..." rows="2"></textarea>
+                <button id="send-btn" class="btn btn-primary">Send</button>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const chatHistory = document.getElementById('chat-history');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const newChatBtn = document.getElementById('new-chat');
+        const errorDiv = document.getElementById('error');
+
+        function appendMessage(role, text) {
+            const el = document.createElement('div');
+            el.className = role === 'user' ? 'message user' : 'message bot';
+            el.innerHTML = `<strong>${role === 'user' ? 'You' : 'Assistant'}:</strong> ${text}`;
+            chatHistory.appendChild(el);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        async function sendQuery() {
+            const query = chatInput.value.trim();
+            if (!query) {
+                errorDiv.textContent = 'Please type a question before sending.';
+                return;
+            }
+            errorDiv.textContent = '';
+            appendMessage('user', query);
+            chatInput.value = '';
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Thinking...';
+
+            try {
+                const resp = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+
+                if (!resp.ok) {
+                    const err = await resp.json();
+                    throw new Error(err.error || 'Server error');
+                }
+
+                const data = await resp.json();
+                if (data.answer) {
+                    appendMessage('bot', data.answer);
+                } else {
+                    appendMessage('bot', 'No response received.');
+                }
+            } catch (e) {
+                errorDiv.textContent = 'Failed to get answer: ' + e.message;
+                appendMessage('bot', 'I am unable to respond right now.');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'Send';
+            }
+        }
+
+        sendBtn.addEventListener('click', sendQuery);
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendQuery();
+            }
+        });
+
+        newChatBtn.addEventListener('click', () => {
+            chatHistory.innerHTML = '';
+            errorDiv.textContent = '';
+            chatInput.value = '';
+        });
+    </script>
+</body>
+</html>

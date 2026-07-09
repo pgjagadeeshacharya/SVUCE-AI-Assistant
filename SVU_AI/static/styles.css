@@ -1,0 +1,133 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(160deg, #e8f3ff, #ffffff);
+    color: #0f385f;
+}
+
+.app-shell {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    min-height: 100vh;
+}
+
+.sidebar {
+    padding: 24px;
+    border-right: 1px solid #d9e6f3;
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.brand {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #0a2b4f;
+}
+
+.sidebar-text {
+    font-size: 0.94rem;
+    margin: 0;
+    color: #344f6f;
+}
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    padding: 24px;
+}
+
+.chat-header {
+    border-bottom: 1px solid #d9e6f3;
+    padding-bottom: 16px;
+    margin-bottom: 14px;
+}
+
+.chat-header h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    color: #04365c;
+}
+
+.chat-header p {
+    margin: 6px 0 0;
+    color: #60718d;
+}
+
+.chat-history {
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 8px;
+    margin-bottom: 16px;
+}
+
+.message {
+    max-width: 78%;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    padding: 10px 13px;
+    line-height: 1.45;
+    word-wrap: break-word;
+}
+
+.message.user {
+    background: #d9e8fd;
+    border: 1px solid #b5d1f7;
+    align-self: flex-end;
+    box-shadow: 0 1px 3px rgba(5, 38, 80, 0.15);
+}
+
+.message.bot {
+    background: #ffffff;
+    border: 1px solid #bed7f3;
+    align-self: flex-start;
+    box-shadow: 0 1px 3px rgba(15, 32, 58, 0.08);
+}
+
+.compose-area {
+    display: flex;
+    gap: 10px;
+}
+
+.compose-area textarea {
+    width: 100%;
+    border: 1px solid #bdd7f0;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 1rem;
+    resize: vertical;
+}
+
+.btn {
+    border: none;
+    border-radius: 10px;
+    padding: 11px 16px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: #0f4f9c;
+    color: #ffffff;
+}
+
+.btn-secondary {
+    background-color: #eff8ff;
+    color: #0f4f9c;
+}
+
+.btn:hover {
+    opacity: 0.92;
+}
+
+.error-message {
+    color: #a22f2f;
+    font-size: 0.92rem;
+    min-height: 18px;
+}
